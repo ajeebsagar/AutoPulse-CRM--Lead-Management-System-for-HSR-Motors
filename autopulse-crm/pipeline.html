@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lead Management · AutoPulse CRM</title>
+<meta name="viewport" content="width=1440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>
+  tailwind.config = { theme:{ extend:{
+    fontFamily:{sans:['Inter','system-ui','sans-serif']},
+    colors:{brand:{50:'#eef4ff',100:'#dfe9ff',200:'#c5d6ff',300:'#a0baff',400:'#7995ff',500:'#5a72f7',600:'#3f53eb',700:'#3340cf',800:'#2b37a6',900:'#293483'}},
+    boxShadow:{card:'0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.06)',pop:'0 10px 30px -10px rgba(15,23,42,0.18), 0 4px 12px rgba(15,23,42,0.06)'}
+  }}}
+</script>
+<style>
+  html,body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  .tabular{font-variant-numeric:tabular-nums;}
+  .scroll-thin::-webkit-scrollbar{width:8px;height:8px;}
+  .scroll-thin::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px;}
+  .scroll-thin::-webkit-scrollbar-track{background:transparent;}
+  .kanban-col{width:300px;min-width:300px;}
+  .kcard{cursor:grab;}
+  .kcard:hover{box-shadow:0 4px 14px rgba(15,23,42,.08);}
+  .drag-shadow{outline:2px dashed #94a3b8;outline-offset:-4px;background:#f1f5f9 !important;}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<div class="flex min-h-screen">
+
+  <!-- ============== SIDEBAR ============== -->
+  <aside class="w-60 shrink-0 border-r border-slate-200 bg-white flex flex-col">
+    <div class="h-16 px-5 flex items-center gap-2.5 border-b border-slate-200">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 via-brand-600 to-indigo-700 flex items-center justify-center shadow-sm"><i data-lucide="activity" class="w-4 h-4 text-white"></i></div>
+      <div class="leading-tight"><div class="text-[15px] font-semibold text-slate-900 tracking-tight">AutoPulse</div><div class="text-[11px] text-slate-500 -mt-0.5">HSR Motors · Bangalore</div></div>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-0.5 text-[13px]">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard</a>
+      <a href="leads.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100"><i data-lucide="users" class="w-4 h-4"></i> Leads <span class="ml-auto text-[10px] bg-slate-200 text-slate-600 rounded-full px-1.5 py-0.5 tabular">42</span></a>
+      <a href="pipeline.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-brand-50 text-brand-700 font-medium"><i data-lucide="kanban-square" class="w-4 h-4"></i> Lead Management</a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100"><i data-lucide="check-square" class="w-4 h-4"></i> Tasks <span class="ml-auto text-[10px] bg-rose-100 text-rose-600 rounded px-1.5 py-0.5 tabular">8</span></a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analytics</a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100"><i data-lucide="trophy" class="w-4 h-4"></i> Team Performance</a>
+      <div class="pt-5 pb-1 px-3 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Workspace</div>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100"><i data-lucide="zap" class="w-4 h-4"></i> Automations</a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100"><i data-lucide="building-2" class="w-4 h-4"></i> Showrooms</a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100"><i data-lucide="settings" class="w-4 h-4"></i> Settings</a>
+    </nav>
+    <div class="border-t border-slate-200 p-3">
+      <div class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-100 cursor-pointer">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-xs font-semibold">AD</div>
+        <div class="min-w-0 flex-1"><div class="text-[13px] font-medium text-slate-900 truncate">Anita Desai</div><div class="text-[11px] text-slate-500 truncate">Sales Manager</div></div>
+        <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-slate-400"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============== MAIN ============== -->
+  <main class="flex-1 min-w-0 flex flex-col">
+
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center px-6 gap-4 sticky top-0 z-30">
+      <nav class="flex items-center gap-1.5 text-[13px] text-slate-500">
+        <span>Workspace</span><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-slate-900 font-medium">Lead Management</span>
+      </nav>
+      <div class="relative ml-auto w-[420px]">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input class="w-full pl-9 pr-20 h-9 rounded-lg border border-slate-200 bg-slate-50 text-[13px] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-200 focus:bg-white focus:border-brand-400" placeholder="Search across pipeline...">
+        <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 bg-white border border-slate-200 rounded px-1.5 py-0.5">⌘ K</kbd>
+      </div>
+      <button class="w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-600"><i data-lucide="calendar" class="w-4 h-4"></i></button>
+      <button class="relative w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-600"><i data-lucide="bell" class="w-4 h-4"></i><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span></button>
+      <div class="h-6 w-px bg-slate-200"></div>
+      <button class="h-9 px-3.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[13px] font-medium flex items-center gap-1.5 shadow-sm"><i data-lucide="plus" class="w-4 h-4"></i> Quick Add Lead</button>
+    </header>
+
+    <!-- TOOLBAR -->
+    <div class="px-6 pt-5">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <h1 class="text-[22px] font-semibold tracking-tight text-slate-900 flex items-center gap-2">Lead Management
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/15 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 4 teammates online</span>
+          </h1>
+          <p class="text-[13px] text-slate-500 mt-1">Drag leads across stages. Automations, SLAs and AI scoring run in the background.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex items-center bg-white border border-slate-200 rounded-lg p-0.5">
+            <button class="h-7 px-2.5 rounded-md bg-slate-900 text-white text-[12px] font-medium flex items-center gap-1"><i data-lucide="kanban-square" class="w-3 h-3"></i> Board</button>
+            <a href="leads.html" class="h-7 px-2.5 rounded-md text-slate-600 text-[12px] font-medium flex items-center gap-1"><i data-lucide="list" class="w-3 h-3"></i> List</a>
+            <button class="h-7 px-2.5 rounded-md text-slate-600 text-[12px] font-medium flex items-center gap-1"><i data-lucide="calendar-days" class="w-3 h-3"></i> Timeline</button>
+          </div>
+          <button class="h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-700 flex items-center gap-1.5 hover:bg-slate-50"><i data-lucide="filter" class="w-3.5 h-3.5"></i> Filter <span class="text-slate-400 text-[11px]">3</span></button>
+          <button class="h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-700 flex items-center gap-1.5 hover:bg-slate-50"><i data-lucide="users" class="w-3.5 h-3.5"></i> Group by Owner</button>
+          <button class="h-9 px-3 rounded-lg bg-slate-900 text-white text-[13px] flex items-center gap-1.5 hover:bg-slate-800"><i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300"></i> Automation Rules <span class="text-[10px] bg-emerald-500 text-white rounded-full px-1.5 ml-1">8 ON</span></button>
+        </div>
+      </div>
+
+      <!-- SLA alert bar -->
+      <div class="bg-gradient-to-r from-rose-50 via-amber-50 to-amber-50/0 border border-rose-200/60 rounded-lg p-3 mb-5 flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="alarm-clock" class="w-4 h-4"></i></div>
+        <div class="flex-1 text-[13px]">
+          <span class="font-semibold text-rose-700">11 leads have breached SLA.</span>
+          <span class="text-slate-600"> 4 in Negotiation · 5 in Test Drive · 2 in Qualified. Auto-escalation triggered at 6:00 PM.</span>
+        </div>
+        <button class="h-8 px-3 rounded-md bg-white border border-rose-200 text-rose-700 text-[12px] font-semibold hover:bg-rose-50">Review</button>
+      </div>
+    </div>
+
+    <!-- KANBAN BOARD -->
+    <div class="flex-1 min-h-0 px-6 pb-6 overflow-auto scroll-thin">
+      <div class="flex gap-4 pb-4" style="min-width:max-content;">
+
+        <!-- COL: NEW -->
+        <div class="kanban-col bg-slate-100/70 rounded-xl p-3 flex flex-col">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+              <span class="text-[13px] font-semibold text-slate-900">New</span>
+              <span class="text-[11px] text-slate-500 tabular bg-white px-1.5 py-0.5 rounded">38</span>
+            </div>
+            <button class="w-6 h-6 rounded-md hover:bg-white text-slate-500 flex items-center justify-center"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-2 px-1">₹6.4 Cr · avg 1.2 days</div>
+
+          <div class="space-y-2">
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-emerald-500 text-white text-[10px] font-semibold flex items-center justify-center">SR</div><span class="text-[12px] font-semibold text-slate-900">Shreya Reddy</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-900 text-white px-1.5 rounded">42</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Kia Seltos X-Line</div>
+              <div class="text-[11px] text-slate-500 tabular">₹20.4 L · Offline campaign</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-700"><i data-lucide="snowflake" class="w-2.5 h-2.5"></i> Cold</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-500"><i data-lucide="clock" class="w-3 h-3"></i> 2h</div>
+              </div>
+            </div>
+
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-pink-500 text-white text-[10px] font-semibold flex items-center justify-center">VS</div><span class="text-[12px] font-semibold text-slate-900">Vikram Singh</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-800 text-white px-1.5 rounded">74</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Toyota Innova Crysta</div>
+              <div class="text-[11px] text-slate-500 tabular">₹26.3 L · Twitter</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700"><i data-lucide="thermometer-sun" class="w-2.5 h-2.5"></i> Warm</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-500"><i data-lucide="clock" class="w-3 h-3"></i> 5h</div>
+              </div>
+            </div>
+
+            <div class="kcard bg-white rounded-lg border-2 border-dashed border-brand-300 bg-brand-50/40 p-3">
+              <div class="flex items-center gap-1.5 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-brand-700"><i data-lucide="sparkles" class="w-3 h-3"></i> AI auto-imported · 24 new</div>
+              <div class="text-[12px] text-slate-700">Pulse AI detected a burst from Facebook Creta campaign. Review and assign in bulk.</div>
+              <button class="mt-2 w-full h-7 rounded-md bg-brand-600 text-white text-[11px] font-semibold">Review batch →</button>
+            </div>
+
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-orange-500 text-white text-[10px] font-semibold flex items-center justify-center">TC</div><span class="text-[12px] font-semibold text-slate-900">Tanuj Chaudhary</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-700 text-white px-1.5 rounded">38</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Maruti Swift</div>
+              <div class="text-[11px] text-slate-500 tabular">₹8.9 L · Website</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-700"><i data-lucide="snowflake" class="w-2.5 h-2.5"></i> Cold</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-500"><i data-lucide="clock" class="w-3 h-3"></i> 1d</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL: CONTACTED -->
+        <div class="kanban-col bg-slate-100/70 rounded-xl p-3 flex flex-col">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-500"></span><span class="text-[13px] font-semibold text-slate-900">Contacted</span><span class="text-[11px] text-slate-500 tabular bg-white px-1.5 py-0.5 rounded">54</span></div>
+            <button class="w-6 h-6 rounded-md hover:bg-white text-slate-500 flex items-center justify-center"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-2 px-1">₹9.8 Cr · avg 2.4 days</div>
+          <div class="space-y-2">
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-amber-500 text-white text-[10px] font-semibold flex items-center justify-center">AI</div><span class="text-[12px] font-semibold text-slate-900">Ananya Iyer</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-900 text-white px-1.5 rounded">91</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Maruti Brezza ZXi+</div>
+              <div class="text-[11px] text-slate-500 tabular">₹13.1 L · Walk-in</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700"><i data-lucide="flame" class="w-2.5 h-2.5"></i> Hot</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-emerald-600 font-semibold"><i data-lucide="alarm-clock" class="w-3 h-3"></i> 1h 42m</div>
+              </div>
+            </div>
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-fuchsia-500 text-white text-[10px] font-semibold flex items-center justify-center">SR</div><span class="text-[12px] font-semibold text-slate-900">Shreya Roy</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-800 text-white px-1.5 rounded">76</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">MG Hector Sharp Pro</div>
+              <div class="text-[11px] text-slate-500 tabular">₹22.5 L · Google Ads</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700"><i data-lucide="thermometer-sun" class="w-2.5 h-2.5"></i> Warm</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-500"><i data-lucide="message-circle" class="w-3 h-3"></i> 2 replies</div>
+              </div>
+            </div>
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-cyan-500 text-white text-[10px] font-semibold flex items-center justify-center">DK</div><span class="text-[12px] font-semibold text-slate-900">Divya Krishnan</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-800 text-white px-1.5 rounded">68</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Tata Harrier XZ+</div>
+              <div class="text-[11px] text-slate-500 tabular">₹21.8 L · Facebook</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700"><i data-lucide="thermometer-sun" class="w-2.5 h-2.5"></i> Warm</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-rose-600 font-semibold"><i data-lucide="alert-circle" class="w-3 h-3"></i> SLA 2h</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL: QUALIFIED -->
+        <div class="kanban-col bg-slate-100/70 rounded-xl p-3 flex flex-col">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-500"></span><span class="text-[13px] font-semibold text-slate-900">Qualified</span><span class="text-[11px] text-slate-500 tabular bg-white px-1.5 py-0.5 rounded">29</span></div>
+            <button class="w-6 h-6 rounded-md hover:bg-white text-slate-500 flex items-center justify-center"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-2 px-1">₹7.2 Cr · avg 3.1 days</div>
+          <div class="space-y-2">
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-emerald-500 text-white text-[10px] font-semibold flex items-center justify-center">RM</div><span class="text-[12px] font-semibold text-slate-900">Rohan Mehta</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-800 text-white px-1.5 rounded">71</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Mahindra XUV700</div>
+              <div class="text-[11px] text-slate-500 tabular">₹24.8 L · Website</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700"><i data-lucide="thermometer-sun" class="w-2.5 h-2.5"></i> Warm</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-500"><i data-lucide="users-2" class="w-3 h-3"></i> Duplicate?</div>
+              </div>
+            </div>
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-rose-500 text-white text-[10px] font-semibold flex items-center justify-center">KN</div><span class="text-[12px] font-semibold text-slate-900">Kavya Nair</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-900 text-white px-1.5 rounded">83</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Hyundai Tucson</div>
+              <div class="text-[11px] text-slate-500 tabular">₹31.2 L · Referral</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700"><i data-lucide="flame" class="w-2.5 h-2.5"></i> Hot</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-500"><i data-lucide="banknote" class="w-3 h-3"></i> Pre-approved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL: TEST DRIVE -->
+        <div class="kanban-col bg-slate-100/70 rounded-xl p-3 flex flex-col">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-violet-500"></span><span class="text-[13px] font-semibold text-slate-900">Test Drive</span><span class="text-[11px] text-slate-500 tabular bg-white px-1.5 py-0.5 rounded">22</span></div>
+            <button class="w-6 h-6 rounded-md hover:bg-white text-slate-500 flex items-center justify-center"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-2 px-1">₹5.1 Cr · avg 1.8 days</div>
+          <div class="space-y-2">
+            <div class="kcard bg-white rounded-lg border border-rose-200 p-3 ring-1 ring-rose-200">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-rose-500 text-white text-[10px] font-semibold flex items-center justify-center">PR</div><span class="text-[12px] font-semibold text-slate-900">Priya Reddy</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-900 text-white px-1.5 rounded">89</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Tata Nexon EV</div>
+              <div class="text-[11px] text-slate-500 tabular">₹19.4 L · Google Ads</div>
+              <div class="mt-2 flex items-center gap-1.5 p-1.5 rounded bg-rose-50 border border-rose-100">
+                <i data-lucide="alert-triangle" class="w-3 h-3 text-rose-600"></i>
+                <span class="text-[10px] text-rose-700 font-semibold">Overdue follow-up · 4h 22m</span>
+              </div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700"><i data-lucide="flame" class="w-2.5 h-2.5"></i> Hot</span>
+                <div class="w-5 h-5 rounded-full bg-violet-500 text-white flex items-center justify-center text-[9px] font-semibold">RK</div>
+              </div>
+            </div>
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-blue-500 text-white text-[10px] font-semibold flex items-center justify-center">AR</div><span class="text-[12px] font-semibold text-slate-900">Aditya Rao</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-900 text-white px-1.5 rounded">87</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Mahindra Scorpio-N</div>
+              <div class="text-[11px] text-slate-500 tabular">₹23.1 L · Referral</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700"><i data-lucide="flame" class="w-2.5 h-2.5"></i> Hot</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-emerald-600 font-semibold"><i data-lucide="alarm-clock" class="w-3 h-3"></i> 2h 57m</div>
+              </div>
+            </div>
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-orange-500 text-white text-[10px] font-semibold flex items-center justify-center">SB</div><span class="text-[12px] font-semibold text-slate-900">Siddharth Bhat</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-800 text-white px-1.5 rounded">73</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Honda Elevate</div>
+              <div class="text-[11px] text-slate-500 tabular">₹15.5 L · Facebook</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700"><i data-lucide="thermometer-sun" class="w-2.5 h-2.5"></i> Warm</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-500"><i data-lucide="calendar" class="w-3 h-3"></i> Fri 3 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL: NEGOTIATION -->
+        <div class="kanban-col bg-slate-100/70 rounded-xl p-3 flex flex-col">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-[13px] font-semibold text-slate-900">Negotiation</span><span class="text-[11px] text-slate-500 tabular bg-white px-1.5 py-0.5 rounded">14</span></div>
+            <button class="w-6 h-6 rounded-md hover:bg-white text-slate-500 flex items-center justify-center"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-2 px-1">₹3.6 Cr · avg 4.2 days</div>
+          <div class="space-y-2">
+            <div class="kcard bg-white rounded-lg border-2 border-brand-200 p-3 shadow-pop">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-indigo-500 text-white text-[10px] font-semibold flex items-center justify-center">AS</div><span class="text-[12px] font-semibold text-slate-900">Arjun Sharma</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-900 text-white px-1.5 rounded">94</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Hyundai Creta SX(O)</div>
+              <div class="text-[11px] text-slate-500 tabular">₹19.5 L · Facebook</div>
+              <div class="mt-2 p-1.5 rounded bg-brand-50 border border-brand-100 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3 h-3 text-brand-600"></i>
+                <span class="text-[10px] text-brand-700 font-semibold">AI: 89% close probability</span>
+              </div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700"><i data-lucide="flame" class="w-2.5 h-2.5"></i> Hot</span>
+                <div class="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[9px] font-semibold">AD</div>
+              </div>
+            </div>
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-rose-500 text-white text-[10px] font-semibold flex items-center justify-center">PD</div><span class="text-[12px] font-semibold text-slate-900">Pooja Desai</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-800 text-white px-1.5 rounded">76</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">MG Hector Sharp Pro</div>
+              <div class="text-[11px] text-slate-500 tabular">₹22.5 L · Google Ads</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700"><i data-lucide="thermometer-sun" class="w-2.5 h-2.5"></i> Warm</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-500"><i data-lucide="message-square" class="w-3 h-3"></i> 3 replies</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL: BOOKING -->
+        <div class="kanban-col bg-slate-100/70 rounded-xl p-3 flex flex-col">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-teal-500"></span><span class="text-[13px] font-semibold text-slate-900">Booking</span><span class="text-[11px] text-slate-500 tabular bg-white px-1.5 py-0.5 rounded">9</span></div>
+            <button class="w-6 h-6 rounded-md hover:bg-white text-slate-500 flex items-center justify-center"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-2 px-1">₹2.4 Cr · avg 2.0 days</div>
+          <div class="space-y-2">
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-teal-500 text-white text-[10px] font-semibold flex items-center justify-center">KM</div><span class="text-[12px] font-semibold text-slate-900">Karan Malhotra</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-800 text-white px-1.5 rounded">81</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Honda City ZX CVT</div>
+              <div class="text-[11px] text-slate-500 tabular">₹16.9 L · Facebook</div>
+              <div class="mt-2 flex items-center gap-1.5 p-1.5 rounded bg-emerald-50 border border-emerald-100">
+                <i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-600"></i>
+                <span class="text-[10px] text-emerald-700 font-semibold">Token ₹25,000 paid</span>
+              </div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700"><i data-lucide="thermometer-sun" class="w-2.5 h-2.5"></i> Warm</span>
+                <div class="w-5 h-5 rounded-full bg-violet-500 text-white flex items-center justify-center text-[9px] font-semibold">RK</div>
+              </div>
+            </div>
+            <div class="kcard bg-white rounded-lg border border-slate-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-amber-500 text-white text-[10px] font-semibold flex items-center justify-center">RV</div><span class="text-[12px] font-semibold text-slate-900">Rahul Verma</span></div>
+                <span class="text-[10px] font-semibold tabular bg-slate-900 text-white px-1.5 rounded">88</span>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Hyundai Verna SX(O)</div>
+              <div class="text-[11px] text-slate-500 tabular">₹17.4 L · Walk-in</div>
+              <div class="flex items-center justify-between mt-2.5 pt-2.5 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700"><i data-lucide="flame" class="w-2.5 h-2.5"></i> Hot</span>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-500"><i data-lucide="file-text" class="w-3 h-3"></i> Docs ok</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL: DELIVERED -->
+        <div class="kanban-col bg-emerald-50/40 rounded-xl p-3 flex flex-col">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="text-[13px] font-semibold text-emerald-700">Delivered</span><span class="text-[11px] text-emerald-700 tabular bg-white px-1.5 py-0.5 rounded">316</span></div>
+            <button class="w-6 h-6 rounded-md hover:bg-white text-emerald-600 flex items-center justify-center"><i data-lucide="archive" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold mb-2 px-1">₹74.2 Cr · MTD won</div>
+          <div class="space-y-2">
+            <div class="kcard bg-white rounded-lg border border-emerald-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-emerald-500 text-white text-[10px] font-semibold flex items-center justify-center">VK</div><span class="text-[12px] font-semibold text-slate-900">Vinay Kulkarni</span></div>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Kia Seltos GTX+</div>
+              <div class="text-[11px] text-slate-500 tabular">₹20.4 L · Delivered 11 May</div>
+            </div>
+            <div class="kcard bg-white rounded-lg border border-emerald-200 p-3">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-violet-500 text-white text-[10px] font-semibold flex items-center justify-center">MJ</div><span class="text-[12px] font-semibold text-slate-900">Meera Jain</span></div>
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Hyundai Creta SX</div>
+              <div class="text-[11px] text-slate-500 tabular">₹18.2 L · Delivered 10 May</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL: LOST -->
+        <div class="kanban-col bg-rose-50/30 rounded-xl p-3 flex flex-col">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-rose-500"></span><span class="text-[13px] font-semibold text-rose-700">Lost</span><span class="text-[11px] text-rose-700 tabular bg-white px-1.5 py-0.5 rounded">128</span></div>
+            <button class="w-6 h-6 rounded-md hover:bg-white text-rose-600 flex items-center justify-center"><i data-lucide="archive" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[10px] uppercase tracking-wider text-rose-700 font-semibold mb-2 px-1">Top reason: price (38%)</div>
+          <div class="space-y-2">
+            <div class="kcard bg-white rounded-lg border border-rose-200 p-3 opacity-90">
+              <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full bg-slate-400 text-white text-[10px] font-semibold flex items-center justify-center">NK</div><span class="text-[12px] font-semibold text-slate-900">Neha Kapoor</span></div>
+                <i data-lucide="x-circle" class="w-4 h-4 text-rose-500"></i>
+              </div>
+              <div class="text-[12px] text-slate-700 font-medium mb-0.5">Hyundai Verna SX(O)</div>
+              <div class="text-[11px] text-slate-500">Reason: Competitor (Skoda Slavia)</div>
+              <button class="mt-2 w-full h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-semibold">Re-engage</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AUTOMATION RULES FOOTER -->
+    <div class="border-t border-slate-200 bg-white px-6 py-3 flex items-center gap-6 overflow-x-auto scroll-thin">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 shrink-0">Active Automations</div>
+
+      <div class="flex items-center gap-2 shrink-0 text-[12px]">
+        <div class="w-6 h-6 rounded bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="alarm-clock" class="w-3 h-3"></i></div>
+        <div><span class="font-semibold text-slate-900">SLA escalation</span> <span class="text-slate-500">· no reply 4h</span></div>
+        <div class="w-7 h-4 rounded-full bg-emerald-500 relative ml-1"><span class="absolute right-0.5 top-0.5 w-3 h-3 bg-white rounded-full"></span></div>
+      </div>
+      <div class="h-6 w-px bg-slate-200 shrink-0"></div>
+
+      <div class="flex items-center gap-2 shrink-0 text-[12px]">
+        <div class="w-6 h-6 rounded bg-brand-100 text-brand-700 flex items-center justify-center"><i data-lucide="route" class="w-3 h-3"></i></div>
+        <div><span class="font-semibold text-slate-900">Smart routing</span> <span class="text-slate-500">· by region + load</span></div>
+        <div class="w-7 h-4 rounded-full bg-emerald-500 relative ml-1"><span class="absolute right-0.5 top-0.5 w-3 h-3 bg-white rounded-full"></span></div>
+      </div>
+      <div class="h-6 w-px bg-slate-200 shrink-0"></div>
+
+      <div class="flex items-center gap-2 shrink-0 text-[12px]">
+        <div class="w-6 h-6 rounded bg-violet-100 text-violet-700 flex items-center justify-center"><i data-lucide="sparkles" class="w-3 h-3"></i></div>
+        <div><span class="font-semibold text-slate-900">AI scoring</span> <span class="text-slate-500">· refresh every 15m</span></div>
+        <div class="w-7 h-4 rounded-full bg-emerald-500 relative ml-1"><span class="absolute right-0.5 top-0.5 w-3 h-3 bg-white rounded-full"></span></div>
+      </div>
+      <div class="h-6 w-px bg-slate-200 shrink-0"></div>
+
+      <div class="flex items-center gap-2 shrink-0 text-[12px]">
+        <div class="w-6 h-6 rounded bg-rose-100 text-rose-700 flex items-center justify-center"><i data-lucide="users-2" class="w-3 h-3"></i></div>
+        <div><span class="font-semibold text-slate-900">Duplicate detection</span> <span class="text-slate-500">· phone + email</span></div>
+        <div class="w-7 h-4 rounded-full bg-emerald-500 relative ml-1"><span class="absolute right-0.5 top-0.5 w-3 h-3 bg-white rounded-full"></span></div>
+      </div>
+      <div class="h-6 w-px bg-slate-200 shrink-0"></div>
+
+      <div class="flex items-center gap-2 shrink-0 text-[12px]">
+        <div class="w-6 h-6 rounded bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="message-circle" class="w-3 h-3"></i></div>
+        <div><span class="font-semibold text-slate-900">Auto WhatsApp</span> <span class="text-slate-500">· brochure on contact</span></div>
+        <div class="w-7 h-4 rounded-full bg-slate-300 relative ml-1"><span class="absolute left-0.5 top-0.5 w-3 h-3 bg-white rounded-full"></span></div>
+      </div>
+
+      <button class="ml-auto h-8 px-3 rounded-md bg-slate-900 text-white text-[12px] font-semibold flex items-center gap-1 shrink-0"><i data-lucide="plus" class="w-3 h-3"></i> New rule</button>
+    </div>
+
+  </main>
+</div>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

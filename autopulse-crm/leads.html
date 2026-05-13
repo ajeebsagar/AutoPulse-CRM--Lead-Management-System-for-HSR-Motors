@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lead Pipeline · AutoPulse CRM</title>
+<meta name="viewport" content="width=1440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: {
+          brand: {
+            50:'#eef4ff',100:'#dfe9ff',200:'#c5d6ff',300:'#a0baff',
+            400:'#7995ff',500:'#5a72f7',600:'#3f53eb',700:'#3340cf',
+            800:'#2b37a6',900:'#293483'
+          }
+        },
+        boxShadow: {
+          'card':'0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.06)',
+          'pop':'0 10px 30px -10px rgba(15,23,42,0.18), 0 4px 12px rgba(15,23,42,0.06)'
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html,body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  .tabular{font-variant-numeric:tabular-nums;}
+  .scroll-thin::-webkit-scrollbar{width:8px;height:8px;}
+  .scroll-thin::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px;}
+  .scroll-thin::-webkit-scrollbar-track{background:transparent;}
+  .ring-soft{box-shadow:inset 0 0 0 1px rgba(15,23,42,0.06);}
+  .row-hover:hover .row-actions{opacity:1;}
+  .row-actions{opacity:0;transition:opacity .15s;}
+  details>summary{list-style:none;cursor:pointer;}
+  details>summary::-webkit-details-marker{display:none;}
+  .pulse-dot{position:relative;}
+  .pulse-dot::after{content:'';position:absolute;inset:-3px;border-radius:9999px;background:currentColor;opacity:.3;animation:pulse 1.8s ease-out infinite;}
+  @keyframes pulse{0%{transform:scale(.7);opacity:.5;}80%{transform:scale(2);opacity:0;}100%{opacity:0;}}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<div class="flex min-h-screen">
+
+  <!-- ============== SIDEBAR ============== -->
+  <aside class="w-60 shrink-0 border-r border-slate-200 bg-white flex flex-col">
+    <div class="h-16 px-5 flex items-center gap-2.5 border-b border-slate-200">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 via-brand-600 to-indigo-700 flex items-center justify-center shadow-sm">
+        <i data-lucide="activity" class="w-4 h-4 text-white"></i>
+      </div>
+      <div class="leading-tight">
+        <div class="text-[15px] font-semibold text-slate-900 tracking-tight">AutoPulse</div>
+        <div class="text-[11px] text-slate-500 -mt-0.5">HSR Motors · Bangalore</div>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-3 py-4 space-y-0.5 text-[13px]">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+      </a>
+      <a href="leads.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-brand-50 text-brand-700 font-medium">
+        <i data-lucide="users" class="w-4 h-4"></i> Leads
+        <span class="ml-auto text-[10px] bg-brand-600 text-white rounded-full px-1.5 py-0.5 tabular">42</span>
+      </a>
+      <a href="pipeline.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <i data-lucide="kanban-square" class="w-4 h-4"></i> Lead Management
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <i data-lucide="check-square" class="w-4 h-4"></i> Tasks
+        <span class="ml-auto text-[10px] bg-rose-100 text-rose-600 rounded px-1.5 py-0.5 tabular">8</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analytics
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <i data-lucide="trophy" class="w-4 h-4"></i> Team Performance
+      </a>
+
+      <div class="pt-5 pb-1 px-3 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Workspace</div>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <i data-lucide="zap" class="w-4 h-4"></i> Automations
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <i data-lucide="building-2" class="w-4 h-4"></i> Showrooms
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">
+        <i data-lucide="settings" class="w-4 h-4"></i> Settings
+      </a>
+    </nav>
+
+    <div class="border-t border-slate-200 p-3">
+      <div class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-slate-100 cursor-pointer">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-xs font-semibold">AD</div>
+        <div class="min-w-0 flex-1">
+          <div class="text-[13px] font-medium text-slate-900 truncate">Anita Desai</div>
+          <div class="text-[11px] text-slate-500 truncate">Sales Manager</div>
+        </div>
+        <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-slate-400"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============== MAIN ============== -->
+  <main class="flex-1 min-w-0 flex flex-col">
+
+    <!-- TOP HEADER -->
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center px-6 gap-4 sticky top-0 z-30">
+      <nav class="flex items-center gap-1.5 text-[13px] text-slate-500">
+        <span>Workspace</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-slate-900 font-medium">Lead Pipeline</span>
+      </nav>
+
+      <div class="relative ml-auto w-[420px]">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input class="w-full pl-9 pr-20 h-9 rounded-lg border border-slate-200 bg-slate-50 text-[13px] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-200 focus:bg-white focus:border-brand-400" placeholder="Search customer name, phone, source...">
+        <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 bg-white border border-slate-200 rounded px-1.5 py-0.5">⌘ K</kbd>
+      </div>
+
+      <button class="relative w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-600">
+        <i data-lucide="calendar" class="w-4 h-4"></i>
+      </button>
+      <button class="relative w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center text-slate-600">
+        <i data-lucide="bell" class="w-4 h-4"></i>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+      </button>
+      <div class="h-6 w-px bg-slate-200"></div>
+      <button class="h-9 px-3.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[13px] font-medium flex items-center gap-1.5 shadow-sm">
+        <i data-lucide="plus" class="w-4 h-4"></i> Quick Add Lead
+      </button>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="flex flex-1 min-h-0">
+
+      <!-- ===== PRIMARY CONTENT ===== -->
+      <div class="flex-1 min-w-0 px-6 py-6 overflow-auto scroll-thin">
+
+        <!-- PAGE TITLE ROW -->
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-[22px] font-semibold tracking-tight text-slate-900">Lead Pipeline</h1>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/15 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot text-emerald-500"></span> Live · 3 viewers
+              </span>
+            </div>
+            <p class="text-[13px] text-slate-500 mt-1">Manage, qualify and assign every walk-in, call and digital lead in one workspace.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-700 flex items-center gap-1.5 hover:bg-slate-50"><i data-lucide="upload" class="w-3.5 h-3.5"></i> Import</button>
+            <button class="h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-700 flex items-center gap-1.5 hover:bg-slate-50"><i data-lucide="download" class="w-3.5 h-3.5"></i> Export</button>
+            <button class="h-9 px-3 rounded-lg border border-slate-200 bg-white text-[13px] text-slate-700 flex items-center gap-1.5 hover:bg-slate-50"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Automations</button>
+          </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="grid grid-cols-4 gap-4 mb-5">
+
+          <!-- KPI 1 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+            <div class="flex items-center justify-between">
+              <div class="text-[11px] font-semibold tracking-wider uppercase text-slate-500">Total Leads</div>
+              <div class="w-7 h-7 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="users" class="w-3.5 h-3.5"></i></div>
+            </div>
+            <div class="mt-3 flex items-end gap-2">
+              <div class="text-[26px] font-semibold text-slate-900 tabular tracking-tight">1,284</div>
+              <div class="text-[12px] text-emerald-600 font-medium mb-1.5 flex items-center gap-0.5"><i data-lucide="trending-up" class="w-3 h-3"></i> 12.4%</div>
+            </div>
+            <div class="text-[11px] text-slate-500">+142 new this week</div>
+            <svg viewBox="0 0 200 40" class="w-full h-9 mt-2"><path d="M0,32 L20,28 L40,30 L60,22 L80,24 L100,16 L120,20 L140,12 L160,14 L180,8 L200,4" fill="none" stroke="#3f53eb" stroke-width="2" stroke-linecap="round"/><path d="M0,32 L20,28 L40,30 L60,22 L80,24 L100,16 L120,20 L140,12 L160,14 L180,8 L200,4 L200,40 L0,40 Z" fill="url(#g1)" opacity=".25"/><defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3f53eb"/><stop offset="1" stop-color="#3f53eb" stop-opacity="0"/></linearGradient></defs></svg>
+          </div>
+
+          <!-- KPI 2 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+            <div class="flex items-center justify-between">
+              <div class="text-[11px] font-semibold tracking-wider uppercase text-slate-500">Hot Leads</div>
+              <div class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center"><i data-lucide="flame" class="w-3.5 h-3.5"></i></div>
+            </div>
+            <div class="mt-3 flex items-end gap-2">
+              <div class="text-[26px] font-semibold text-slate-900 tabular tracking-tight">187</div>
+              <div class="text-[12px] text-emerald-600 font-medium mb-1.5 flex items-center gap-0.5"><i data-lucide="trending-up" class="w-3 h-3"></i> 8.1%</div>
+            </div>
+            <div class="text-[11px] text-slate-500">Avg score <span class="font-semibold text-slate-700">86</span> · 24 unattended</div>
+            <div class="mt-3 flex items-center gap-1">
+              <div class="h-1.5 rounded-full bg-rose-500 flex-1"></div>
+              <div class="h-1.5 rounded-full bg-rose-300 flex-1"></div>
+              <div class="h-1.5 rounded-full bg-rose-200 flex-1"></div>
+              <div class="h-1.5 rounded-full bg-slate-100 flex-1"></div>
+              <div class="h-1.5 rounded-full bg-slate-100 flex-1"></div>
+            </div>
+          </div>
+
+          <!-- KPI 3 -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+            <div class="flex items-center justify-between">
+              <div class="text-[11px] font-semibold tracking-wider uppercase text-slate-500">Conversion Rate</div>
+              <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="target" class="w-3.5 h-3.5"></i></div>
+            </div>
+            <div class="mt-3 flex items-end gap-2">
+              <div class="text-[26px] font-semibold text-slate-900 tabular tracking-tight">24.6%</div>
+              <div class="text-[12px] text-emerald-600 font-medium mb-1.5 flex items-center gap-0.5"><i data-lucide="arrow-up-right" class="w-3 h-3"></i> 3.2pt</div>
+            </div>
+            <div class="text-[11px] text-slate-500">316 won of 1,284 · MTD</div>
+            <div class="mt-3 h-9 flex items-end gap-1">
+              <div class="flex-1 bg-emerald-200 rounded-sm" style="height:30%"></div>
+              <div class="flex-1 bg-emerald-300 rounded-sm" style="height:55%"></div>
+              <div class="flex-1 bg-emerald-300 rounded-sm" style="height:40%"></div>
+              <div class="flex-1 bg-emerald-400 rounded-sm" style="height:70%"></div>
+              <div class="flex-1 bg-emerald-400 rounded-sm" style="height:60%"></div>
+              <div class="flex-1 bg-emerald-500 rounded-sm" style="height:80%"></div>
+              <div class="flex-1 bg-emerald-500 rounded-sm" style="height:75%"></div>
+              <div class="flex-1 bg-emerald-600 rounded-sm" style="height:95%"></div>
+            </div>
+          </div>
+
+          <!-- KPI 4 -->
+          <div class="bg-white rounded-xl border border-amber-200/70 shadow-card p-5 bg-gradient-to-br from-white to-amber-50/40">
+            <div class="flex items-center justify-between">
+              <div class="text-[11px] font-semibold tracking-wider uppercase text-amber-700">Pending Follow-ups</div>
+              <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="alarm-clock" class="w-3.5 h-3.5"></i></div>
+            </div>
+            <div class="mt-3 flex items-end gap-2">
+              <div class="text-[26px] font-semibold text-slate-900 tabular tracking-tight">42</div>
+              <div class="text-[12px] text-rose-600 font-medium mb-1.5 flex items-center gap-0.5"><i data-lucide="arrow-up-right" class="w-3 h-3"></i> 11 overdue</div>
+            </div>
+            <div class="text-[11px] text-slate-500">Next escalation in <span class="font-semibold text-slate-700">2h 14m</span></div>
+            <button class="mt-3 w-full text-[11px] font-medium h-7 rounded-md bg-amber-600 hover:bg-amber-700 text-white flex items-center justify-center gap-1"><i data-lucide="phone-call" class="w-3 h-3"></i> Auto-dial queue</button>
+          </div>
+
+        </div>
+
+        <!-- FILTER / TAB BAR -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-card">
+
+          <!-- Tabs row -->
+          <div class="flex items-center px-4 pt-3 border-b border-slate-200 gap-1">
+            <button class="px-3 h-9 text-[13px] font-medium text-slate-900 border-b-2 border-brand-600 -mb-px">All Leads <span class="ml-1 text-[11px] text-slate-500 tabular">1,284</span></button>
+            <button class="px-3 h-9 text-[13px] font-medium text-slate-500 hover:text-slate-800">Hot <span class="ml-1 text-[11px] text-slate-400 tabular">187</span></button>
+            <button class="px-3 h-9 text-[13px] font-medium text-slate-500 hover:text-slate-800">Warm <span class="ml-1 text-[11px] text-slate-400 tabular">468</span></button>
+            <button class="px-3 h-9 text-[13px] font-medium text-slate-500 hover:text-slate-800">Cold <span class="ml-1 text-[11px] text-slate-400 tabular">629</span></button>
+            <button class="px-3 h-9 text-[13px] font-medium text-rose-600 hover:text-rose-700 flex items-center gap-1.5">Overdue <span class="text-[11px] bg-rose-100 text-rose-700 rounded-full px-1.5 tabular">11</span></button>
+            <button class="px-3 h-9 text-[13px] font-medium text-slate-500 hover:text-slate-800">My Leads <span class="ml-1 text-[11px] text-slate-400 tabular">38</span></button>
+            <div class="ml-auto flex items-center gap-2 pb-2">
+              <button class="h-8 px-2.5 text-[12px] text-slate-600 border border-slate-200 rounded-md hover:bg-slate-50 flex items-center gap-1"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Columns</button>
+              <button class="h-8 px-2.5 text-[12px] text-slate-600 border border-slate-200 rounded-md hover:bg-slate-50 flex items-center gap-1"><i data-lucide="save" class="w-3.5 h-3.5"></i> Save view</button>
+            </div>
+          </div>
+
+          <!-- Filter chips -->
+          <div class="flex items-center px-4 py-3 gap-2 flex-wrap border-b border-slate-200">
+            <button class="h-8 px-2.5 rounded-md border border-slate-200 bg-white text-[12px] text-slate-700 flex items-center gap-1.5 hover:border-slate-300"><i data-lucide="megaphone" class="w-3.5 h-3.5 text-slate-400"></i> Source <span class="text-slate-400">·</span> <span class="font-medium">All</span> <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i></button>
+            <button class="h-8 px-2.5 rounded-md border border-brand-200 bg-brand-50 text-[12px] text-brand-700 flex items-center gap-1.5"><i data-lucide="circle-dot" class="w-3.5 h-3.5"></i> Status <span class="text-brand-400">·</span> <span class="font-medium">Active</span> <i data-lucide="x" class="w-3 h-3"></i></button>
+            <button class="h-8 px-2.5 rounded-md border border-slate-200 bg-white text-[12px] text-slate-700 flex items-center gap-1.5"><i data-lucide="calendar-range" class="w-3.5 h-3.5 text-slate-400"></i> Date <span class="text-slate-400">·</span> <span class="font-medium">Last 30 days</span> <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i></button>
+            <button class="h-8 px-2.5 rounded-md border border-brand-200 bg-brand-50 text-[12px] text-brand-700 flex items-center gap-1.5"><i data-lucide="user-check" class="w-3.5 h-3.5"></i> Assigned <span class="text-brand-400">·</span> <span class="font-medium">Anita, Rajesh, Vikash</span> <i data-lucide="x" class="w-3 h-3"></i></button>
+            <button class="h-8 px-2.5 rounded-md border border-slate-200 bg-white text-[12px] text-slate-700 flex items-center gap-1.5"><i data-lucide="car" class="w-3.5 h-3.5 text-slate-400"></i> Vehicle <span class="text-slate-400">·</span> <span class="font-medium">All models</span> <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i></button>
+            <button class="h-8 px-2.5 rounded-md border border-dashed border-slate-300 text-[12px] text-slate-500 flex items-center gap-1.5 hover:border-slate-400"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Add filter</button>
+            <span class="ml-auto text-[12px] text-slate-500 tabular">Showing <span class="font-medium text-slate-700">1 – 10</span> of 1,284</span>
+          </div>
+
+          <!-- TABLE -->
+          <div class="overflow-x-auto scroll-thin">
+            <table class="w-full text-[13px]">
+              <thead class="bg-slate-50/70 text-[11px] text-slate-500 font-semibold tracking-wider uppercase">
+                <tr>
+                  <th class="text-left pl-5 pr-2 py-3 w-8"><input type="checkbox" class="rounded border-slate-300"></th>
+                  <th class="text-left px-3 py-3">Customer</th>
+                  <th class="text-left px-3 py-3">Source</th>
+                  <th class="text-left px-3 py-3">Interested Vehicle</th>
+                  <th class="text-left px-3 py-3">Priority</th>
+                  <th class="text-left px-3 py-3">Assigned</th>
+                  <th class="text-left px-3 py-3">Last Contact</th>
+                  <th class="text-left px-3 py-3">Next Follow-up</th>
+                  <th class="text-left px-3 py-3">Status</th>
+                  <th class="text-right pr-5 pl-3 py-3 w-32">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+
+                <!-- ROW 1 -->
+                <tr class="row-hover hover:bg-slate-50/60">
+                  <td class="pl-5 pr-2 py-3"><input type="checkbox" class="rounded border-slate-300"></td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-400 to-indigo-600 text-white flex items-center justify-center text-[12px] font-semibold ring-2 ring-white shadow-sm">AS</div>
+                      <div class="min-w-0">
+                        <div class="font-medium text-slate-900 flex items-center gap-1.5">Arjun Sharma <span class="w-1 h-1 rounded-full bg-emerald-500" title="Online"></span></div>
+                        <div class="text-[12px] text-slate-500 tabular">+91 98452 11283</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-blue-50 text-blue-700 text-[12px] font-medium"><i data-lucide="facebook" class="w-3 h-3"></i> Facebook Ads</span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-slate-900">Hyundai Creta</div>
+                    <div class="text-[12px] text-slate-500">SX (O) · ₹17.2 – 19.5 L</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 ring-1 ring-rose-600/15 text-[11px] font-semibold"><i data-lucide="flame" class="w-3 h-3"></i> Hot</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-semibold tabular"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> 94</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-semibold">AD</div>
+                      <span class="text-[12px] text-slate-700">Anita Desai</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 text-[12px] text-slate-600 tabular">2h ago</td>
+                  <td class="px-3 py-3 text-[12px] tabular">
+                    <div class="text-slate-900 font-medium">Today, 5:30 PM</div>
+                    <div class="text-[11px] text-emerald-600">in 1h 12m</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-amber-50 text-amber-800 ring-1 ring-amber-600/15 text-[11px] font-medium"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Negotiation</span>
+                  </td>
+                  <td class="pr-5 pl-3 py-3">
+                    <div class="flex items-center justify-end gap-1 row-actions">
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center" title="Call"><i data-lucide="phone" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center" title="WhatsApp"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 flex items-center justify-center" title="Email"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+                      <a href="lead-detail.html" class="w-7 h-7 rounded-md hover:bg-brand-50 text-brand-600 flex items-center justify-center" title="Open"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 2 -->
+                <tr class="row-hover hover:bg-slate-50/60">
+                  <td class="pl-5 pr-2 py-3"><input type="checkbox" class="rounded border-slate-300"></td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-rose-400 to-pink-600 text-white flex items-center justify-center text-[12px] font-semibold ring-2 ring-white shadow-sm">PR</div>
+                      <div class="min-w-0">
+                        <div class="font-medium text-slate-900">Priya Reddy</div>
+                        <div class="text-[12px] text-slate-500 tabular">+91 99000 47812</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[12px] font-medium"><i data-lucide="search" class="w-3 h-3"></i> Google Ads</span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-slate-900">Tata Nexon EV</div>
+                    <div class="text-[12px] text-slate-500">Empowered+ · ₹19.4 L</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 ring-1 ring-rose-600/15 text-[11px] font-semibold"><i data-lucide="flame" class="w-3 h-3"></i> Hot</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-semibold tabular"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> 89</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-violet-500 text-white flex items-center justify-center text-[10px] font-semibold">RK</div>
+                      <span class="text-[12px] text-slate-700">Rajesh Kumar</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 text-[12px] text-slate-600 tabular">Yesterday</td>
+                  <td class="px-3 py-3 text-[12px] tabular">
+                    <div class="text-rose-700 font-semibold flex items-center gap-1"><i data-lucide="alert-circle" class="w-3 h-3"></i> Overdue</div>
+                    <div class="text-[11px] text-rose-500">by 4h 22m</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-violet-50 text-violet-800 ring-1 ring-violet-600/15 text-[11px] font-medium"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span> Test Drive</span>
+                  </td>
+                  <td class="pr-5 pl-3 py-3">
+                    <div class="flex items-center justify-end gap-1 row-actions">
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="phone" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+                      <a href="lead-detail.html" class="w-7 h-7 rounded-md hover:bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 3 -->
+                <tr class="row-hover hover:bg-slate-50/60">
+                  <td class="pl-5 pr-2 py-3"><input type="checkbox" class="rounded border-slate-300"></td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400 to-cyan-600 text-white flex items-center justify-center text-[12px] font-semibold ring-2 ring-white shadow-sm">RM</div>
+                      <div class="min-w-0">
+                        <div class="font-medium text-slate-900 flex items-center gap-1.5">Rohan Mehta <i data-lucide="users-2" class="w-3 h-3 text-slate-400" title="Duplicate detected"></i></div>
+                        <div class="text-[12px] text-slate-500 tabular">+91 98801 33421</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-slate-100 text-slate-700 text-[12px] font-medium"><i data-lucide="globe" class="w-3 h-3"></i> Website</span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-slate-900">Mahindra XUV700</div>
+                    <div class="text-[12px] text-slate-500">AX7L Diesel · ₹24.8 L</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 ring-1 ring-amber-600/15 text-[11px] font-semibold"><i data-lucide="thermometer-sun" class="w-3 h-3"></i> Warm</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-white text-[11px] font-semibold tabular"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> 71</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-semibold">VP</div>
+                      <span class="text-[12px] text-slate-700">Vikash Pillai</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 text-[12px] text-slate-600 tabular">3d ago</td>
+                  <td class="px-3 py-3 text-[12px] tabular">
+                    <div class="text-slate-900 font-medium">Tomorrow, 11:00 AM</div>
+                    <div class="text-[11px] text-slate-500">in 18h</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-sky-50 text-sky-800 ring-1 ring-sky-600/15 text-[11px] font-medium"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span> Interested</span>
+                  </td>
+                  <td class="pr-5 pl-3 py-3">
+                    <div class="flex items-center justify-end gap-1 row-actions">
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="phone" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+                      <a href="lead-detail.html" class="w-7 h-7 rounded-md hover:bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 4 -->
+                <tr class="row-hover hover:bg-slate-50/60">
+                  <td class="pl-5 pr-2 py-3"><input type="checkbox" class="rounded border-slate-300"></td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-[12px] font-semibold ring-2 ring-white shadow-sm">AI</div>
+                      <div class="min-w-0">
+                        <div class="font-medium text-slate-900">Ananya Iyer</div>
+                        <div class="text-[12px] text-slate-500 tabular">+91 97417 28005</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-violet-50 text-violet-700 text-[12px] font-medium"><i data-lucide="store" class="w-3 h-3"></i> Walk-in</span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-slate-900">Maruti Brezza</div>
+                    <div class="text-[12px] text-slate-500">ZXi+ AT · ₹13.1 L</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 ring-1 ring-rose-600/15 text-[11px] font-semibold"><i data-lucide="flame" class="w-3 h-3"></i> Hot</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-semibold tabular"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> 91</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-semibold">AD</div>
+                      <span class="text-[12px] text-slate-700">Anita Desai</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 text-[12px] text-slate-600 tabular">35m ago</td>
+                  <td class="px-3 py-3 text-[12px] tabular">
+                    <div class="text-slate-900 font-medium">Today, 6:00 PM</div>
+                    <div class="text-[11px] text-emerald-600">in 1h 42m</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-blue-50 text-blue-800 ring-1 ring-blue-600/15 text-[11px] font-medium"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Contacted</span>
+                  </td>
+                  <td class="pr-5 pl-3 py-3">
+                    <div class="flex items-center justify-end gap-1 row-actions">
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="phone" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+                      <a href="lead-detail.html" class="w-7 h-7 rounded-md hover:bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 5 -->
+                <tr class="row-hover hover:bg-slate-50/60">
+                  <td class="pl-5 pr-2 py-3"><input type="checkbox" class="rounded border-slate-300"></td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center text-[12px] font-semibold ring-2 ring-white shadow-sm">VS</div>
+                      <div class="min-w-0">
+                        <div class="font-medium text-slate-900">Vikram Singh</div>
+                        <div class="text-[12px] text-slate-500 tabular">+91 98112 99845</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-sky-50 text-sky-700 text-[12px] font-medium"><i data-lucide="twitter" class="w-3 h-3"></i> Twitter</span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-slate-900">Toyota Innova Crysta</div>
+                    <div class="text-[12px] text-slate-500">ZX 7-seater · ₹26.3 L</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 ring-1 ring-amber-600/15 text-[11px] font-semibold"><i data-lucide="thermometer-sun" class="w-3 h-3"></i> Warm</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-white text-[11px] font-semibold tabular"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> 74</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-pink-500 text-white flex items-center justify-center text-[10px] font-semibold">SJ</div>
+                      <span class="text-[12px] text-slate-700">Sneha Joshi</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 text-[12px] text-slate-600 tabular">5h ago</td>
+                  <td class="px-3 py-3 text-[12px] tabular">
+                    <div class="text-slate-900 font-medium">Fri, 3:00 PM</div>
+                    <div class="text-[11px] text-slate-500">in 2 days</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-slate-100 text-slate-700 ring-1 ring-slate-300 text-[11px] font-medium"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> New</span>
+                  </td>
+                  <td class="pr-5 pl-3 py-3">
+                    <div class="flex items-center justify-end gap-1 row-actions">
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="phone" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+                      <a href="lead-detail.html" class="w-7 h-7 rounded-md hover:bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 6 -->
+                <tr class="row-hover hover:bg-slate-50/60">
+                  <td class="pl-5 pr-2 py-3"><input type="checkbox" class="rounded border-slate-300"></td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-600 text-white flex items-center justify-center text-[12px] font-semibold ring-2 ring-white shadow-sm">SR</div>
+                      <div class="min-w-0">
+                        <div class="font-medium text-slate-900">Shreya Reddy</div>
+                        <div class="text-[12px] text-slate-500 tabular">+91 96321 04781</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-orange-50 text-orange-700 text-[12px] font-medium"><i data-lucide="radio" class="w-3 h-3"></i> Offline Campaign</span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-slate-900">Kia Seltos</div>
+                    <div class="text-[12px] text-slate-500">X-Line · ₹20.4 L</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 ring-1 ring-sky-600/15 text-[11px] font-semibold"><i data-lucide="snowflake" class="w-3 h-3"></i> Cold</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-700 text-white text-[11px] font-semibold tabular"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> 42</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-cyan-500 text-white flex items-center justify-center text-[10px] font-semibold">MG</div>
+                      <span class="text-[12px] text-slate-700">Manish Gupta</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 text-[12px] text-slate-600 tabular">1w ago</td>
+                  <td class="px-3 py-3 text-[12px] tabular">
+                    <div class="text-slate-500">Not scheduled</div>
+                    <button class="text-[11px] text-brand-600 hover:underline">+ schedule</button>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-blue-50 text-blue-800 ring-1 ring-blue-600/15 text-[11px] font-medium"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Contacted</span>
+                  </td>
+                  <td class="pr-5 pl-3 py-3">
+                    <div class="flex items-center justify-end gap-1 row-actions">
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="phone" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+                      <a href="lead-detail.html" class="w-7 h-7 rounded-md hover:bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 7 -->
+                <tr class="row-hover hover:bg-slate-50/60">
+                  <td class="pl-5 pr-2 py-3"><input type="checkbox" class="rounded border-slate-300"></td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal-400 to-emerald-600 text-white flex items-center justify-center text-[12px] font-semibold ring-2 ring-white shadow-sm">KM</div>
+                      <div class="min-w-0">
+                        <div class="font-medium text-slate-900">Karan Malhotra</div>
+                        <div class="text-[12px] text-slate-500 tabular">+91 99453 67120</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-blue-50 text-blue-700 text-[12px] font-medium"><i data-lucide="facebook" class="w-3 h-3"></i> Facebook Ads</span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-slate-900">Honda City</div>
+                    <div class="text-[12px] text-slate-500">ZX CVT · ₹16.9 L</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 ring-1 ring-amber-600/15 text-[11px] font-semibold"><i data-lucide="thermometer-sun" class="w-3 h-3"></i> Warm</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-white text-[11px] font-semibold tabular"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> 68</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-violet-500 text-white flex items-center justify-center text-[10px] font-semibold">RK</div>
+                      <span class="text-[12px] text-slate-700">Rajesh Kumar</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 text-[12px] text-slate-600 tabular">4h ago</td>
+                  <td class="px-3 py-3 text-[12px] tabular">
+                    <div class="text-slate-900 font-medium">Wed, 11:30 AM</div>
+                    <div class="text-[11px] text-slate-500">in 1 day</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-emerald-50 text-emerald-800 ring-1 ring-emerald-600/15 text-[11px] font-medium"><i data-lucide="check" class="w-2.5 h-2.5"></i> Won</span>
+                  </td>
+                  <td class="pr-5 pl-3 py-3">
+                    <div class="flex items-center justify-end gap-1 row-actions">
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="phone" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+                      <a href="lead-detail.html" class="w-7 h-7 rounded-md hover:bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 8 -->
+                <tr class="row-hover hover:bg-slate-50/60">
+                  <td class="pl-5 pr-2 py-3"><input type="checkbox" class="rounded border-slate-300"></td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-slate-400 to-slate-600 text-white flex items-center justify-center text-[12px] font-semibold ring-2 ring-white shadow-sm">NK</div>
+                      <div class="min-w-0">
+                        <div class="font-medium text-slate-900">Neha Kapoor</div>
+                        <div class="text-[12px] text-slate-500 tabular">+91 98760 23114</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-slate-100 text-slate-700 text-[12px] font-medium"><i data-lucide="globe" class="w-3 h-3"></i> Website</span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-slate-900">Hyundai Verna</div>
+                    <div class="text-[12px] text-slate-500">SX (O) Turbo · ₹17.4 L</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 ring-1 ring-sky-600/15 text-[11px] font-semibold"><i data-lucide="snowflake" class="w-3 h-3"></i> Cold</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-700 text-white text-[11px] font-semibold tabular"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> 31</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-semibold">VP</div>
+                      <span class="text-[12px] text-slate-700">Vikash Pillai</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 text-[12px] text-slate-600 tabular">2w ago</td>
+                  <td class="px-3 py-3 text-[12px] tabular">
+                    <div class="text-rose-700 font-semibold flex items-center gap-1"><i data-lucide="alert-circle" class="w-3 h-3"></i> Overdue</div>
+                    <div class="text-[11px] text-rose-500">by 3 days</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-rose-50 text-rose-800 ring-1 ring-rose-600/15 text-[11px] font-medium"><i data-lucide="x" class="w-2.5 h-2.5"></i> Lost</span>
+                  </td>
+                  <td class="pr-5 pl-3 py-3">
+                    <div class="flex items-center justify-end gap-1 row-actions">
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="phone" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+                      <a href="lead-detail.html" class="w-7 h-7 rounded-md hover:bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 9 -->
+                <tr class="row-hover hover:bg-slate-50/60">
+                  <td class="pl-5 pr-2 py-3"><input type="checkbox" class="rounded border-slate-300"></td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 text-white flex items-center justify-center text-[12px] font-semibold ring-2 ring-white shadow-sm">AR</div>
+                      <div class="min-w-0">
+                        <div class="font-medium text-slate-900 flex items-center gap-1.5">Aditya Rao <span class="w-1 h-1 rounded-full bg-emerald-500"></span></div>
+                        <div class="text-[12px] text-slate-500 tabular">+91 90080 41562</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-purple-50 text-purple-700 text-[12px] font-medium"><i data-lucide="user-plus" class="w-3 h-3"></i> Referral</span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-slate-900">Mahindra Scorpio-N</div>
+                    <div class="text-[12px] text-slate-500">Z8L 4×4 · ₹23.1 L</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 ring-1 ring-rose-600/15 text-[11px] font-semibold"><i data-lucide="flame" class="w-3 h-3"></i> Hot</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-semibold tabular"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> 87</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-semibold">AD</div>
+                      <span class="text-[12px] text-slate-700">Anita Desai</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 text-[12px] text-slate-600 tabular">1h ago</td>
+                  <td class="px-3 py-3 text-[12px] tabular">
+                    <div class="text-slate-900 font-medium">Today, 7:15 PM</div>
+                    <div class="text-[11px] text-emerald-600">in 2h 57m</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-violet-50 text-violet-800 ring-1 ring-violet-600/15 text-[11px] font-medium"><span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span> Test Drive</span>
+                  </td>
+                  <td class="pr-5 pl-3 py-3">
+                    <div class="flex items-center justify-end gap-1 row-actions">
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="phone" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+                      <a href="lead-detail.html" class="w-7 h-7 rounded-md hover:bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 10 -->
+                <tr class="row-hover hover:bg-slate-50/60">
+                  <td class="pl-5 pr-2 py-3"><input type="checkbox" class="rounded border-slate-300"></td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-rose-400 to-red-600 text-white flex items-center justify-center text-[12px] font-semibold ring-2 ring-white shadow-sm">PD</div>
+                      <div class="min-w-0">
+                        <div class="font-medium text-slate-900">Pooja Desai</div>
+                        <div class="text-[12px] text-slate-500 tabular">+91 99165 88204</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[12px] font-medium"><i data-lucide="search" class="w-3 h-3"></i> Google Ads</span>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="font-medium text-slate-900">MG Hector</div>
+                    <div class="text-[12px] text-slate-500">Sharp Pro · ₹22.5 L</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 ring-1 ring-amber-600/15 text-[11px] font-semibold"><i data-lucide="thermometer-sun" class="w-3 h-3"></i> Warm</span>
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-800 text-white text-[11px] font-semibold tabular"><i data-lucide="sparkles" class="w-2.5 h-2.5"></i> 76</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-full bg-pink-500 text-white flex items-center justify-center text-[10px] font-semibold">SJ</div>
+                      <span class="text-[12px] text-slate-700">Sneha Joshi</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 text-[12px] text-slate-600 tabular">22h ago</td>
+                  <td class="px-3 py-3 text-[12px] tabular">
+                    <div class="text-slate-900 font-medium">Tomorrow, 4:30 PM</div>
+                    <div class="text-[11px] text-slate-500">in 23h</div>
+                  </td>
+                  <td class="px-3 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-amber-50 text-amber-800 ring-1 ring-amber-600/15 text-[11px] font-medium"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Negotiation</span>
+                  </td>
+                  <td class="pr-5 pl-3 py-3">
+                    <div class="flex items-center justify-end gap-1 row-actions">
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="phone" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></button>
+                      <button class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-600 flex items-center justify-center"><i data-lucide="mail" class="w-3.5 h-3.5"></i></button>
+                      <a href="lead-detail.html" class="w-7 h-7 rounded-md hover:bg-brand-50 text-brand-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="flex items-center justify-between px-5 py-3 border-t border-slate-200 bg-slate-50/60 rounded-b-xl">
+            <div class="text-[12px] text-slate-500">10 of <span class="font-semibold text-slate-700 tabular">1,284</span> leads · <span class="text-emerald-600">Auto-refresh on</span></div>
+            <div class="flex items-center gap-1">
+              <button class="h-7 w-7 rounded-md border border-slate-200 text-slate-500 hover:bg-white flex items-center justify-center"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
+              <button class="h-7 w-7 rounded-md bg-brand-600 text-white text-[12px] font-semibold flex items-center justify-center">1</button>
+              <button class="h-7 w-7 rounded-md text-slate-600 hover:bg-white text-[12px] flex items-center justify-center">2</button>
+              <button class="h-7 w-7 rounded-md text-slate-600 hover:bg-white text-[12px] flex items-center justify-center">3</button>
+              <span class="px-1 text-slate-400">…</span>
+              <button class="h-7 w-7 rounded-md text-slate-600 hover:bg-white text-[12px] flex items-center justify-center">129</button>
+              <button class="h-7 w-7 rounded-md border border-slate-200 text-slate-500 hover:bg-white flex items-center justify-center"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===== RIGHT PANEL ===== -->
+      <aside class="w-[320px] shrink-0 border-l border-slate-200 bg-white px-5 py-6 overflow-auto scroll-thin">
+
+        <!-- AI panel -->
+        <div class="rounded-xl bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 text-white p-4 mb-5 relative overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-brand-500/30 blur-2xl"></div>
+          <div class="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-fuchsia-500/20 blur-2xl"></div>
+          <div class="relative">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-7 h-7 rounded-lg bg-white/15 backdrop-blur flex items-center justify-center"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i></div>
+              <div class="text-[13px] font-semibold">Pulse AI · Recommendations</div>
+            </div>
+            <div class="space-y-2.5 text-[12px]">
+              <div class="bg-white/10 rounded-lg p-2.5 backdrop-blur-sm">
+                <div class="font-semibold mb-1 flex items-center gap-1.5"><i data-lucide="phone-call" class="w-3 h-3 text-amber-300"></i> Call <span class="text-amber-200">Priya Reddy</span></div>
+                <div class="opacity-80">Test-drive overdue 4h · 89% conversion likelihood</div>
+              </div>
+              <div class="bg-white/10 rounded-lg p-2.5">
+                <div class="font-semibold mb-1 flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3 h-3 text-emerald-300"></i> WhatsApp <span class="text-emerald-200">Arjun Sharma</span></div>
+                <div class="opacity-80">Send finance offer · Best window 5–7 PM</div>
+              </div>
+              <div class="bg-white/10 rounded-lg p-2.5">
+                <div class="font-semibold mb-1 flex items-center gap-1.5"><i data-lucide="route" class="w-3 h-3 text-sky-300"></i> Reassign <span class="text-sky-200">3 cold leads</span></div>
+                <div class="opacity-80">Sneha has 28% bandwidth available today</div>
+              </div>
+            </div>
+            <button class="mt-3 w-full h-8 rounded-md bg-white text-slate-900 text-[12px] font-semibold flex items-center justify-center gap-1 hover:bg-slate-100">Open AI Assistant <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+          </div>
+        </div>
+
+        <!-- Today's reminders -->
+        <div class="mb-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-[12px] font-semibold uppercase tracking-wider text-slate-500">Today's Reminders</div>
+            <button class="text-[11px] text-brand-600 hover:underline">View all</button>
+          </div>
+          <div class="space-y-2">
+            <div class="flex gap-3 p-3 rounded-lg border border-slate-200 hover:border-slate-300 bg-white">
+              <div class="w-1 rounded-full bg-rose-500"></div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-rose-600">Overdue</span>
+                  <span class="text-[10px] text-slate-400 tabular">· 4h 22m</span>
+                </div>
+                <div class="text-[13px] font-medium text-slate-900 mt-0.5">Confirm Nexon EV test drive</div>
+                <div class="text-[11px] text-slate-500 truncate">Priya Reddy · Rajesh Kumar</div>
+              </div>
+            </div>
+            <div class="flex gap-3 p-3 rounded-lg border border-slate-200 bg-white">
+              <div class="w-1 rounded-full bg-amber-500"></div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-600">In 1h 12m</span>
+                </div>
+                <div class="text-[13px] font-medium text-slate-900 mt-0.5">Negotiation call · Creta SX(O)</div>
+                <div class="text-[11px] text-slate-500 truncate">Arjun Sharma · 5:30 PM</div>
+              </div>
+            </div>
+            <div class="flex gap-3 p-3 rounded-lg border border-slate-200 bg-white">
+              <div class="w-1 rounded-full bg-emerald-500"></div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-600">In 1h 42m</span>
+                </div>
+                <div class="text-[13px] font-medium text-slate-900 mt-0.5">Walk-in test drive · Brezza</div>
+                <div class="text-[11px] text-slate-500 truncate">Ananya Iyer · 6:00 PM</div>
+              </div>
+            </div>
+            <div class="flex gap-3 p-3 rounded-lg border border-slate-200 bg-white">
+              <div class="w-1 rounded-full bg-brand-500"></div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-brand-600">In 2h 57m</span>
+                </div>
+                <div class="text-[13px] font-medium text-slate-900 mt-0.5">Scorpio-N test drive</div>
+                <div class="text-[11px] text-slate-500 truncate">Aditya Rao · 7:15 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity feed -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-[12px] font-semibold uppercase tracking-wider text-slate-500">Live Activity</div>
+            <span class="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/15 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live</span>
+          </div>
+          <div class="space-y-3 text-[12px]">
+            <div class="flex gap-2.5">
+              <div class="w-7 h-7 rounded-full bg-violet-500 text-white flex items-center justify-center text-[10px] font-semibold shrink-0">RK</div>
+              <div class="min-w-0">
+                <div class="text-slate-700"><span class="font-medium text-slate-900">Rajesh</span> moved <span class="font-medium">Karan Malhotra</span> to <span class="text-emerald-700 font-medium">Won</span></div>
+                <div class="text-slate-400 text-[11px]">just now</div>
+              </div>
+            </div>
+            <div class="flex gap-2.5">
+              <div class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-semibold shrink-0">AD</div>
+              <div class="min-w-0">
+                <div class="text-slate-700"><span class="font-medium text-slate-900">Anita</span> logged 12-min call with <span class="font-medium">Arjun Sharma</span></div>
+                <div class="text-slate-400 text-[11px]">3 minutes ago</div>
+              </div>
+            </div>
+            <div class="flex gap-2.5">
+              <div class="w-7 h-7 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px] font-semibold shrink-0"><i data-lucide="zap" class="w-3 h-3"></i></div>
+              <div class="min-w-0">
+                <div class="text-slate-700"><span class="font-medium text-slate-900">Automation</span> auto-assigned 7 leads to <span class="font-medium">Vikash</span></div>
+                <div class="text-slate-400 text-[11px]">12 minutes ago</div>
+              </div>
+            </div>
+            <div class="flex gap-2.5">
+              <div class="w-7 h-7 rounded-full bg-pink-500 text-white flex items-center justify-center text-[10px] font-semibold shrink-0">SJ</div>
+              <div class="min-w-0">
+                <div class="text-slate-700"><span class="font-medium text-slate-900">Sneha</span> scheduled test drive for <span class="font-medium">Pooja Desai</span></div>
+                <div class="text-slate-400 text-[11px]">28 minutes ago</div>
+              </div>
+            </div>
+            <div class="flex gap-2.5">
+              <div class="w-7 h-7 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-[10px] font-semibold shrink-0"><i data-lucide="alert-triangle" class="w-3 h-3"></i></div>
+              <div class="min-w-0">
+                <div class="text-slate-700">SLA breach on <span class="font-medium">Neha Kapoor</span> · escalated to manager</div>
+                <div class="text-slate-400 text-[11px]">1 hour ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+</div>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>
